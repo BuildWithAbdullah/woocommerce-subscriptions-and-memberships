@@ -1,0 +1,39 @@
+{
+  "name": "woocommerce-subscriptions-and-memberships",
+  "version": "1.0.0",
+  "description": "Static checks for WooCommerce Subscriptions and Memberships: renewals, dunning, payment method lifecycle, webhook idempotency, subscription state, membership access and proration.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "wcsm-check": "bin/wcsm-check.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.18.1"
+  },
+  "scripts": {
+    "test": "node --test --test-reporter=./tools/count-tests.mjs test/audit.test.mjs test/catalogue.test.mjs test/cli.test.mjs test/conf.test.mjs test/corpus.test.mjs test/entry.test.mjs test/limits.test.mjs test/mask.test.mjs test/perturbation.test.mjs test/php.test.mjs test/probes.test.mjs test/purity.test.mjs test/tracked.test.mjs test/verify.test.mjs test/yaml.test.mjs",
+    "verify": "node tools/verify.mjs",
+    "docs": "node tools/gen-docs.mjs",
+    "exit-codes": "node tools/exit-codes.mjs",
+    "entry-thin": "node tools/entry-thin.mjs",
+    "engines-refusal": "node tools/engines-refusal.mjs",
+    "count-tests": "node tools/count-tests.mjs"
+  },
+  "keywords": [
+    "woocommerce",
+    "subscriptions",
+    "memberships",
+    "recurring-billing",
+    "dunning",
+    "idempotency",
+    "webhooks",
+    "proration"
+  ]
+}
