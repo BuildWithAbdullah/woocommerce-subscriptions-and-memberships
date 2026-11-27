@@ -1,0 +1,16 @@
+{
+  "_comment": "A dunning configuration with nothing to recover a failed payment. The subscription is cancelled the moment the gateway says no, and there is no grace period behind it, so the customer loses access they have already paid for.",
+  "renewal": {
+    "schedule": "action-scheduler",
+    "externalTrigger": "system-cron"
+  },
+  "grace": {
+    "days": 0
+  },
+  "dunning": {
+    "cancelOnFailure": true
+  },
+  "trial": {
+    "authoriseCard": true
+  }
+}

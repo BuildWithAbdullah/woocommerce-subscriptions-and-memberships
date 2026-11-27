@@ -1,0 +1,21 @@
+{
+  "_comment": "The retry schedule exists and its numbers are wrong. Nothing caps the attempts, the first interval asks the issuer the same question a quarter of an hour later, and nobody is told the payment failed.",
+  "renewal": {
+    "schedule": "action-scheduler",
+    "externalTrigger": "system-cron"
+  },
+  "retry": {
+    "attempts": 0,
+    "intervals": ["15 minutes", "1 day"],
+    "notify": []
+  },
+  "grace": {
+    "days": 7
+  },
+  "dunning": {
+    "cancelOnFailure": false
+  },
+  "trial": {
+    "authoriseCard": true
+  }
+}

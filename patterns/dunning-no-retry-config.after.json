@@ -1,0 +1,21 @@
+{
+  "_comment": "The same configuration with a recovery path. A failure holds the subscription, three retries spread over a week try again, the customer is told at the first failure and at the last, and access survives the grace period.",
+  "renewal": {
+    "schedule": "action-scheduler",
+    "externalTrigger": "system-cron"
+  },
+  "retry": {
+    "attempts": 3,
+    "intervals": ["12 hours", "2 days", "5 days"],
+    "notify": ["first", "final"]
+  },
+  "grace": {
+    "days": 7
+  },
+  "dunning": {
+    "cancelOnFailure": false
+  },
+  "trial": {
+    "authoriseCard": true
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "_comment": "The same schedule with numbers that match how a decline actually changes. Four attempts, the first of them a day later, and the customer hears about it at the first failure rather than the last.",
+  "renewal": {
+    "schedule": "action-scheduler",
+    "externalTrigger": "system-cron"
+  },
+  "retry": {
+    "attempts": 4,
+    "intervals": ["1 day", "3 days", "5 days", "7 days"],
+    "notify": ["first", "second", "final"]
+  },
+  "grace": {
+    "days": 7
+  },
+  "dunning": {
+    "cancelOnFailure": false
+  },
+  "trial": {
+    "authoriseCard": true
+  }
+}
