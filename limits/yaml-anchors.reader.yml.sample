@@ -1,0 +1,9 @@
+# The YAML reader handles the subset this repository's own workflow is written
+# in. An anchor and an alias are not in that subset, so the reader refuses the
+# document rather than guessing. A verifier that guesses about its input is
+# worse than one that stops.
+defaults: &defaults
+  runs-on: ubuntu-latest
+jobs:
+  test:
+    <<: *defaults

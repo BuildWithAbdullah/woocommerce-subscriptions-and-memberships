@@ -1,0 +1,10 @@
+# A block scalar is not in the subset the reader handles, which is why the
+# engines refusal was moved out of the workflow and into a script: a multi line
+# shell step needs a block scalar, and the workflow has to stay readable by
+# this reader for the matrix claim to be able to read it.
+jobs:
+  test:
+    steps:
+      - run: |
+          node --version
+          npm test

@@ -1,0 +1,10 @@
+{
+  "_comment": "The same schedule with the intervals written as plain values. The contrast case: exactly the same fifteen minute first attempt, in the form the duration reader evaluates, and it is reported.",
+  "retry": {
+    "attempts": 4,
+    "intervals": ["15 minutes", "1 day"],
+    "notify": ["first", "final"]
+  },
+  "grace": { "days": 7 },
+  "dunning": { "cancelOnFailure": false }
+}

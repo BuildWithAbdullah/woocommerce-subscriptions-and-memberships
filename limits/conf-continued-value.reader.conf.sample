@@ -1,0 +1,16 @@
+# The configuration reader reads one key and one value per line. A value
+# continued onto the next line is not in that subset: the continuation line has
+# no equals sign, so it is skipped. The fifteen minute interval below is
+# therefore invisible, and the finding about a retry interval that is too short
+# is hidden rather than refused, which is the weaker of the two behaviours and
+# the reason this is declared.
+
+renewal.schedule = action-scheduler
+renewal.externalTrigger = system-cron
+
+retry.intervals = 1 day,
+    15 minutes
+retry.attempts = 4
+retry.notify = billing
+
+grace.days = 7

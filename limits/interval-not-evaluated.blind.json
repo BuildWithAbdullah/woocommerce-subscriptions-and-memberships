@@ -1,0 +1,10 @@
+{
+  "_comment": "A retry schedule whose intervals are written as objects. The duration reader evaluates a plain value like \"15 minutes\" and nothing else, so an interval it cannot evaluate is not checked and the fifteen minute first attempt here is not reported. The schedule is configured, so nothing is said about this file at all.",
+  "retry": {
+    "attempts": 4,
+    "intervals": [{ "after": "15 minutes" }, { "after": "1 day" }],
+    "notify": ["first", "final"]
+  },
+  "grace": { "days": 7 },
+  "dunning": { "cancelOnFailure": false }
+}

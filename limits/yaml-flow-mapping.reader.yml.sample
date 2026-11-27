@@ -1,0 +1,5 @@
+# A flow mapping is not in the subset the reader handles. A flow SEQUENCE of
+# plain scalars is, because that is how the matrix lists its node versions.
+jobs:
+  test:
+    strategy: { matrix: { node: [20.18.1, 22.23.5] } }
